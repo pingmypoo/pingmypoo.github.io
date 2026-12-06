@@ -5,51 +5,48 @@
     <meta charset="UTF-8">
     <title>Portfolio | ฉัตรมงคล คาน (Chatmongkol Khan)</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio ของ ฉัตรมงคล คาน - Information Technology & AI Engineering, มหาวิทยาลัยราชภัฏอุดรธานี">
-    <!-- Google Fonts: Prompt (Thai/Latin) & JetBrains Mono -->
+    <meta name="description" content="Portfolio ของ ฉัตรมงคล คาน (Chatmongkol Khan) - Information Technology, Full-Stack Web Development, Automation & AI Engineering">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg-primary: #090d16;
-            --bg-secondary: #111827;
-            --bg-card: rgba(17, 24, 39, 0.72);
-            --bg-card-hover: rgba(30, 41, 59, 0.85);
-            --bg-glass: rgba(15, 23, 42, 0.75);
-            --text-primary: #f8fafc;
+            --bg: #0b0f17;
+            --bg-elevated: #111827;
+            --bg-subtle: #161f30;
+            --bg-nav: rgba(11, 15, 23, 0.82);
+            --text: #f1f5f9;
             --text-secondary: #94a3b8;
             --text-muted: #64748b;
             --accent: #10b981;
-            --accent-light: #34d399;
-            --accent-cyan: #06b6d4;
-            --accent-glow: rgba(16, 185, 129, 0.28);
-            --border-color: rgba(255, 255, 255, 0.08);
-            --border-hover: rgba(16, 185, 129, 0.45);
-            --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-            --gradient-primary: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-            --gradient-subtle: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(6, 182, 212, 0.12) 100%);
+            --accent-hover: #059669;
+            --accent-text: #34d399;
+            --accent-soft: rgba(16, 185, 129, 0.12);
+            --accent-border: rgba(16, 185, 129, 0.32);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.15);
+            --shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.45);
+            --radius-lg: 18px;
+            --radius-md: 12px;
         }
 
         [data-theme="light"] {
-            --bg-primary: #f8fafc;
-            --bg-secondary: #f1f5f9;
-            --bg-card: rgba(255, 255, 255, 0.88);
-            --bg-card-hover: rgba(255, 255, 255, 1);
-            --bg-glass: rgba(255, 255, 255, 0.82);
-            --text-primary: #0f172a;
+            --bg: #f8fafc;
+            --bg-elevated: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --bg-nav: rgba(248, 250, 252, 0.86);
+            --text: #0f172a;
             --text-secondary: #475569;
             --text-muted: #64748b;
-            --accent: #059669;
-            --accent-light: #10b981;
-            --accent-cyan: #0284c7;
-            --accent-glow: rgba(5, 150, 105, 0.18);
-            --border-color: rgba(15, 23, 42, 0.08);
-            --border-hover: rgba(5, 150, 105, 0.4);
-            --shadow-card: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
-            --gradient-primary: linear-gradient(135deg, #059669 0%, #0284c7 100%);
-            --gradient-subtle: linear-gradient(135deg, rgba(5, 150, 105, 0.08) 0%, rgba(2, 132, 199, 0.08) 100%);
+            --accent: #0f766e;
+            --accent-hover: #115e59;
+            --accent-text: #0f766e;
+            --accent-soft: rgba(15, 118, 110, 0.09);
+            --accent-border: rgba(15, 118, 110, 0.28);
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.08);
         }
 
         * {
@@ -60,785 +57,836 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 90px;
+            scroll-padding-top: 84px;
         }
 
         body {
-            font-family: 'Prompt', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.7;
+            font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
             overflow-x: hidden;
-            position: relative;
-            transition: background-color 0.35s ease, color 0.35s ease;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* Ambient Background Effects */
-        .bg-grid {
-            position: fixed;
-            inset: 0;
-            background-image: 
-                linear-gradient(to right, var(--border-color) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
-            background-size: 48px 48px;
-            mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 40%, transparent 100%);
-            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 40%, transparent 100%);
-            pointer-events: none;
-            z-index: -2;
-        }
-
-        .bg-glow {
-            position: fixed;
-            width: 550px;
-            height: 550px;
-            border-radius: 50%;
-            filter: blur(130px);
-            opacity: 0.22;
+        /* Subtle Top Ambient Gradient */
+        .top-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 460px;
+            background: radial-gradient(ellipse 70% 60% at 50% -10%, rgba(16, 185, 129, 0.14), transparent 72%);
             pointer-events: none;
             z-index: -1;
-            animation: floatGlow 14s ease-in-out infinite alternate;
         }
 
-        .bg-glow-1 {
-            top: -150px;
-            left: 10%;
-            background: #10b981;
+        [data-theme="light"] .top-glow {
+            background: radial-gradient(ellipse 70% 60% at 50% -10%, rgba(15, 118, 110, 0.09), transparent 72%);
         }
 
-        .bg-glow-2 {
-            top: 35%;
-            right: -120px;
-            background: #06b6d4;
-            animation-delay: -7s;
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 24px;
         }
 
-        @keyframes floatGlow {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(40px, 50px) scale(1.12); }
-        }
-
-        /* Sticky Glass Navigation */
+        /* Sticky Clean Navbar */
         .navbar {
             position: sticky;
-            top: 16px;
+            top: 0;
             z-index: 100;
-            max-width: 1080px;
-            margin: 16px auto 0;
-            padding: 0 20px;
+            background: var(--bg-nav);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
         }
 
-        .nav-container {
+        .nav-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 64px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 12px 22px;
-            background: var(--bg-glass);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--border-color);
-            border-radius: 999px;
-            box-shadow: var(--shadow-card);
+            gap: 16px;
         }
 
-        .nav-logo {
-            display: flex;
+        .nav-brand {
+            display: inline-flex;
             align-items: center;
             gap: 10px;
             font-weight: 700;
-            font-size: 1.05rem;
-            color: var(--text-primary);
+            font-size: 0.98rem;
+            color: var(--text);
             text-decoration: none;
             letter-spacing: -0.02em;
+            white-space: nowrap;
         }
 
-        .nav-logo-dot {
-            width: 10px;
-            height: 10px;
+        .brand-dot {
+            width: 9px;
+            height: 9px;
             border-radius: 50%;
-            background: var(--gradient-primary);
-            box-shadow: 0 0 12px var(--accent);
+            background: var(--accent);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.55);
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
             list-style: none;
         }
 
         .nav-links a {
             color: var(--text-secondary);
             text-decoration: none;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 500;
-            padding: 6px 14px;
-            border-radius: 999px;
-            transition: all 0.2s ease;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: color 0.18s ease, background-color 0.18s ease;
         }
 
         .nav-links a:hover {
-            color: var(--text-primary);
-            background: var(--gradient-subtle);
+            color: var(--text);
+            background: var(--bg-subtle);
         }
 
-        .nav-actions {
+        .nav-right {
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
+        .nav-resume {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.84rem;
+            font-weight: 600;
+            transition: background-color 0.18s ease, transform 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .nav-resume:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
         .theme-btn {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--text);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.2s ease;
+            font-size: 0.95rem;
+            transition: border-color 0.18s ease, background-color 0.18s ease;
         }
 
         .theme-btn:hover {
-            border-color: var(--border-hover);
-            transform: rotate(12deg) scale(1.05);
+            border-color: var(--accent-border);
+            background: var(--bg-subtle);
         }
 
-        /* Hero Header */
-        header.hero {
-            max-width: 1080px;
-            margin: 48px auto 32px;
-            padding: 0 20px;
-            text-align: center;
+        /* Hero Section (2-Column Balanced Split) */
+        .hero {
+            padding: 56px 0 44px;
         }
 
-        .hero-card {
-            position: relative;
-            padding: 56px 32px 48px;
-            background: var(--bg-card);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--border-color);
-            border-radius: 28px;
-            box-shadow: var(--shadow-card);
-            overflow: hidden;
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 0.82fr;
+            gap: 36px;
+            align-items: center;
         }
 
-        .hero-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 15%;
-            right: 15%;
-            height: 2px;
-            background: var(--gradient-primary);
-            opacity: 0.85;
+        .hero-grid > *,
+        .about-grid > *,
+        .projects-grid > *,
+        .skills-grid > *,
+        .activities-grid > *,
+        .contact-grid > * {
+            min-width: 0;
         }
 
-        .status-badge {
+        .status-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 6px 16px;
+            padding: 5px 13px;
             border-radius: 999px;
-            background: var(--gradient-subtle);
-            border: 1px solid var(--border-hover);
-            color: var(--accent-light);
-            font-size: 0.82rem;
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            color: var(--accent-text);
+            font-family: 'JetBrains Mono', 'IBM Plex Sans Thai', monospace;
+            font-size: 0.78rem;
             font-weight: 500;
-            margin-bottom: 24px;
-            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 18px;
         }
 
-        [data-theme="light"] .status-badge {
-            color: var(--accent);
-        }
-
-        .status-pulse {
-            width: 8px;
-            height: 8px;
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
             background: var(--accent);
-            box-shadow: 0 0 0 0 var(--accent-glow);
-            animation: pulse 2s infinite;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+            animation: pulse 2.2s infinite;
         }
 
         @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
             100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
         }
 
-        .avatar-wrapper {
-            position: relative;
-            width: 156px;
-            height: 156px;
-            margin: 0 auto 22px;
-            border-radius: 50%;
-            padding: 4px;
-            background: var(--gradient-primary);
-            box-shadow: 0 12px 35px var(--accent-glow);
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .avatar-wrapper:hover {
-            transform: scale(1.05) rotate(2deg);
-        }
-
-        .profile-img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid var(--bg-primary);
-            background-color: var(--bg-secondary);
-            display: block;
-        }
-
         .hero h1 {
-            font-size: clamp(2rem, 4.5vw, 3rem);
+            font-size: clamp(2rem, 4vw, 2.75rem);
             font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 8px;
-            background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-light) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            letter-spacing: -0.025em;
+            line-height: 1.18;
+            color: var(--text);
+            margin-bottom: 6px;
         }
 
-        .hero-subtitle {
+        .hero-en {
             font-family: 'JetBrains Mono', monospace;
-            font-size: clamp(0.95rem, 2vw, 1.15rem);
-            color: var(--accent-light);
+            font-size: 0.96rem;
             font-weight: 500;
-            margin-bottom: 14px;
+            color: var(--accent-text);
+            margin-bottom: 16px;
         }
 
-        [data-theme="light"] .hero-subtitle {
-            color: var(--accent);
-        }
-
-        .hero-bio {
-            max-width: 650px;
-            margin: 0 auto 28px;
+        .hero-desc {
+            font-size: 0.98rem;
             color: var(--text-secondary);
-            font-size: 1rem;
+            line-height: 1.75;
+            margin-bottom: 26px;
+            max-width: 560px;
         }
 
         .hero-actions {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            justify-content: center;
-            gap: 14px;
+            gap: 10px;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 12px 26px;
-            border-radius: 999px;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.88rem;
             font-weight: 600;
-            font-size: 0.95rem;
             text-decoration: none;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            cursor: pointer;
+            transition: all 0.18s ease;
             border: 1px solid transparent;
+            white-space: nowrap;
         }
 
-        .btn-primary, .nav-btn {
-            background: var(--gradient-primary);
+        .btn-primary {
+            background: var(--accent);
             color: #ffffff;
-            box-shadow: 0 8px 20px -4px var(--accent-glow);
         }
 
-        .btn-primary:hover, .nav-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 14px 28px -4px var(--accent-glow);
-            filter: brightness(1.06);
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
         }
 
-        .btn-secondary {
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-            border-color: var(--border-color);
+        .btn-outline {
+            background: var(--bg-elevated);
+            color: var(--text);
+            border-color: var(--border-strong);
         }
 
-        .btn-secondary:hover {
-            border-color: var(--border-hover);
-            background: var(--bg-card-hover);
-            transform: translateY(-3px);
+        .btn-outline:hover {
+            border-color: var(--accent-border);
+            background: var(--bg-subtle);
+            transform: translateY(-2px);
         }
 
-        /* Quick Stats Bar */
-        .stats-bar {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 16px;
-            margin-top: 36px;
-            padding-top: 28px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-value {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            display: block;
-        }
-
-        .stat-label {
-            font-size: 0.82rem;
+        .btn-ghost {
+            background: transparent;
             color: var(--text-secondary);
+            border-color: var(--border);
         }
 
-        /* Main Grid Layout */
-        main.container {
-            max-width: 1080px;
-            margin: 0 auto 60px;
-            padding: 0 20px;
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 24px;
+        .btn-ghost:hover {
+            color: var(--text);
+            border-color: var(--border-strong);
+            background: var(--bg-elevated);
+            transform: translateY(-2px);
         }
 
-        section.card {
-            grid-column: span 12;
-            background: var(--bg-card);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--border-color);
-            border-radius: 22px;
-            padding: 30px;
-            box-shadow: var(--shadow-card);
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-            position: relative;
+        /* Hero Profile Card (Right) */
+        .profile-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-photo-frame {
+            width: 100%;
+            aspect-ratio: 4 / 3.4;
+            border-radius: var(--radius-md);
             overflow: hidden;
+            margin-bottom: 14px;
+            border: 1px solid var(--border);
+            background: var(--bg-subtle);
         }
 
-        section.card:hover {
-            transform: translateY(-4px);
-            border-color: var(--border-hover);
+        .profile-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 25%;
+            display: block;
+            transition: transform 0.35s ease;
         }
 
-        .col-7 { grid-column: span 7; }
-        .col-5 { grid-column: span 5; }
-        .col-6 { grid-column: span 6; }
+        .profile-card:hover .profile-photo-frame img {
+            transform: scale(1.03);
+        }
 
-        .section-header {
+        .profile-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .meta-row {
             display: flex;
             align-items: center;
-            gap: 14px;
-            margin-bottom: 22px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid var(--border-color);
+            gap: 9px;
+            font-size: 0.83rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
         }
 
-        .section-num {
+        .meta-row svg {
+            width: 15px;
+            height: 15px;
+            color: var(--accent-text);
+            flex-shrink: 0;
+        }
+
+        .meta-row a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        .meta-row a:hover {
+            color: var(--accent-text);
+            text-decoration: underline;
+        }
+
+        /* Section Layout */
+        section.block {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .block-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .block-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            color: var(--text);
+        }
+
+        .block-sub {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* About + Education 2-Col */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 20px;
+        }
+
+        .surface-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: border-color 0.2s ease;
+        }
+
+        .surface-card:hover {
+            border-color: var(--accent-border);
+        }
+
+        .card-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
             font-weight: 600;
-            padding: 5px 10px;
-            border-radius: 8px;
-            background: var(--gradient-subtle);
-            color: var(--accent-light);
-            border: 1px solid var(--border-hover);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent-text);
+            margin-bottom: 10px;
         }
 
-        [data-theme="light"] .section-num {
-            color: var(--accent);
-        }
-
-        section.card h2 {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin: 0;
-            border: none;
-            padding: 0;
-        }
-
-        /* Introduction Section */
-        .intro-text {
-            font-size: 1.05rem;
+        .about-p {
+            font-size: 0.94rem;
             color: var(--text-secondary);
-            line-height: 1.85;
+            line-height: 1.8;
+            margin-bottom: 18px;
         }
 
-        .intro-text strong {
-            color: var(--text-primary);
+        .about-p strong {
+            color: var(--text);
             font-weight: 600;
         }
 
-        .highlight-tags {
+        .chip-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 20px;
+            gap: 8px;
         }
 
         .chip {
+            padding: 5px 12px;
+            border-radius: 8px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Education Details */
+        .edu-school {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .edu-degree {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .edu-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 500;
+            color: var(--accent-text);
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+        }
+
+        .edu-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .course-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .course-tag {
+            font-size: 0.76rem;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        /* Projects (Symmetric 2-Column Grid, 6 Items) */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .project-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent-border);
+            transform: translateY(-3px);
+        }
+
+        .project-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .project-cat {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--accent-text);
+            background: var(--accent-soft);
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+
+        .project-year {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .project-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+
+        .project-card p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 16px;
+        }
+
+        .project-foot {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .tech-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tech-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .project-action {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
+            gap: 5px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--accent-text);
+            text-decoration: none;
+            width: fit-content;
         }
 
-        /* Skills Section */
+        .project-action:hover {
+            text-decoration: underline;
+        }
+
+        /* Skills (Symmetric 2x2 Grid + Bottom Strip) */
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(2, 1fr);
             gap: 16px;
+            margin-bottom: 16px;
         }
 
-        .skill-group {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
+        .skill-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
             padding: 18px 20px;
-            transition: border-color 0.25s ease;
         }
 
-        .skill-group:hover {
-            border-color: var(--border-hover);
-        }
-
-        .skill-group-title {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--accent-light);
+        .skill-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text);
             margin-bottom: 12px;
             display: flex;
             align-items: center;
             gap: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        [data-theme="light"] .skill-group-title {
-            color: var(--accent);
         }
 
         .skill-pills {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 7px;
         }
 
         .skill-pill {
-            padding: 6px 13px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            font-size: 0.86rem;
-            font-weight: 500;
-            color: var(--text-primary);
-            transition: all 0.2s ease;
-        }
-
-        .skill-pill:hover {
-            border-color: var(--accent);
-            transform: translateY(-2px);
-        }
-
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 18px;
-        }
-
-        .project-item {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 22px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: all 0.25s ease;
-        }
-
-        .project-item:hover {
-            border-color: var(--border-hover);
-            background: var(--bg-card-hover);
-        }
-
-        .project-badge {
-            display: inline-block;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            color: var(--accent-cyan);
-            background: rgba(6, 182, 212, 0.12);
-            padding: 3px 10px;
-            border-radius: 6px;
-            margin-bottom: 10px;
-            width: fit-content;
-        }
-
-        .project-item h3 {
-            font-size: 1.15rem;
-            margin-bottom: 8px;
-            color: var(--text-primary);
-        }
-
-        .project-item p {
-            color: var(--text-secondary);
-            font-size: 0.94rem;
-            margin-bottom: 14px;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 14px;
-        }
-
-        .tech-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
-            padding: 2px 8px;
-            border-radius: 6px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-        }
-
-        .project-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--accent-light);
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-decoration: none;
-        }
-
-        [data-theme="light"] .project-link {
-            color: var(--accent);
-        }
-
-        .project-link:hover {
-            text-decoration: underline;
-        }
-
-        /* Education Timeline */
-        .timeline-item {
-            position: relative;
-            padding-left: 24px;
-            border-left: 2px solid var(--accent);
-        }
-
-        .timeline-item::before {
-            content: "";
-            position: absolute;
-            left: -7px;
-            top: 4px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--accent);
-            box-shadow: 0 0 10px var(--accent);
-        }
-
-        .timeline-year {
-            display: inline-block;
-            font-family: 'JetBrains Mono', monospace;
+            padding: 5px 11px;
+            border-radius: 7px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
             font-size: 0.82rem;
-            color: var(--accent-light);
-            margin-bottom: 4px;
+            font-weight: 500;
+            color: var(--text);
         }
 
-        [data-theme="light"] .timeline-year {
-            color: var(--accent);
-        }
-
-        .timeline-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .timeline-sub {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            margin-bottom: 12px;
-        }
-
-        .coursework-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 8px;
-        }
-
-        .course-tag {
-            font-size: 0.78rem;
-            padding: 3px 10px;
-            border-radius: 8px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-        }
-
-        /* Activities List */
-        .activity-list {
-            list-style: none;
+        /* Activities (Symmetric 3-Col Grid) */
+        .activities-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 14px;
-        }
-
-        .activity-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            padding: 16px 18px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            transition: border-color 0.2s ease;
-        }
-
-        .activity-item:hover {
-            border-color: var(--border-hover);
-        }
-
-        .activity-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            background: var(--gradient-subtle);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-
-        /* Career Goal Banner */
-        .goal-box {
-            background: var(--gradient-subtle);
-            border: 1px solid var(--border-hover);
-            border-radius: 16px;
-            padding: 22px 24px;
-            color: var(--text-primary);
-            font-size: 1.05rem;
-        }
-
-        /* Contact Section */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 16px;
         }
 
-        .contact-card {
+        .activity-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            transition: border-color 0.2s ease;
+        }
+
+        .activity-card:hover {
+            border-color: var(--accent-border);
+        }
+
+        .activity-icon {
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .activity-card h3 {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+            line-height: 1.35;
+        }
+
+        .activity-card p {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Contact & Internship CTA Box */
+        .cta-box {
+            background: var(--bg-elevated);
+            border: 1px solid var(--accent-border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .cta-head {
+            margin-bottom: 20px;
+        }
+
+        .cta-head h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .cta-head p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .contact-tile {
             display: flex;
             align-items: center;
-            gap: 14px;
-            padding: 18px 20px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
+            gap: 13px;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            color: var(--text);
             text-decoration: none;
-            color: var(--text-primary);
-            transition: all 0.25s ease;
+            transition: border-color 0.18s ease, transform 0.18s ease;
         }
 
-        .contact-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 24px -10px var(--accent-glow);
+        .contact-tile:hover {
+            border-color: var(--accent-border);
+            transform: translateY(-2px);
         }
 
-        .contact-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: var(--gradient-subtle);
-            color: var(--accent-light);
+        .tile-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: var(--accent-soft);
+            color: var(--accent-text);
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 1.05rem;
             flex-shrink: 0;
         }
 
-        .contact-label {
-            font-size: 0.78rem;
-            color: var(--text-secondary);
+        .tile-label {
+            font-size: 0.74rem;
+            color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.05em;
+            font-weight: 600;
         }
 
-        .contact-value {
+        .tile-value {
+            font-size: 0.9rem;
             font-weight: 600;
-            font-size: 0.96rem;
-            color: var(--text-primary);
+            color: var(--text);
             word-break: break-all;
         }
 
         footer {
+            border-top: 1px solid var(--border);
+            padding: 28px 24px;
             text-align: center;
-            padding: 36px 20px;
-            border-top: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            background: var(--bg-secondary);
+            color: var(--text-muted);
+            font-size: 0.84rem;
         }
 
+        /* Responsive */
         @media (max-width: 860px) {
-            .col-7, .col-5, .col-6 {
-                grid-column: span 12;
-            }
             .nav-links {
                 display: none;
             }
-            .hero-card {
-                padding: 40px 20px 32px;
+            .hero {
+                padding: 32px 0 28px;
+            }
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .profile-card {
+                max-width: 100%;
+                width: 100%;
+            }
+            .about-grid,
+            .projects-grid,
+            .skills-grid,
+            .activities-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .container,
+            .nav-inner {
+                padding: 0 16px;
+            }
+            .nav-brand {
+                font-size: 0.88rem;
+                gap: 7px;
+            }
+            .nav-resume {
+                padding: 6px 11px;
+                font-size: 0.78rem;
+            }
+            .status-pill {
+                font-size: 0.7rem;
+                padding: 5px 11px;
+                max-width: 100%;
+            }
+            .hero-en {
+                font-size: 0.86rem;
+            }
+            .hero-actions {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+            .hero-actions .btn {
+                width: 100%;
+                padding: 9px 10px;
+                font-size: 0.82rem;
+            }
+            .cta-box {
+                padding: 20px 16px;
             }
         }
     </style>
 </head>
 
 <body>
-    <!-- Ambient Background -->
-    <div class="bg-grid"></div>
-    <div class="bg-glow bg-glow-1"></div>
-    <div class="bg-glow bg-glow-2"></div>
+    <div class="top-glow"></div>
 
     <!-- Sticky Navbar -->
     <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="nav-logo">
-                <span class="nav-logo-dot"></span>
+        <div class="nav-inner">
+            <a href="#" class="nav-brand">
+                <span class="brand-dot"></span>
                 <span>CHATMONGKOL.DEV</span>
             </a>
+
             <ul class="nav-links">
-                <li><a href="#intro">แนะนำตัว</a></li>
-                <li><a href="#education">การศึกษา</a></li>
-                <li><a href="#skills">ทักษะ</a></li>
+                <li><a href="#about">เกี่ยวกับฉัน</a></li>
                 <li><a href="#projects">ผลงาน</a></li>
+                <li><a href="#skills">ทักษะ</a></li>
                 <li><a href="#activities">กิจกรรม</a></li>
                 <li><a href="#contact">ติดต่อ</a></li>
             </ul>
-            <div class="nav-actions">
-                <a href="boss-tracker.html" class="btn nav-btn" style="padding: 8px 18px; font-size: 0.85rem;">🔥 Boss Tracker</a>
+
+            <div class="nav-right">
+                <a href="Resume_Chatmongkol_Khan_TH.pdf" download="Resume_Chatmongkol_Khan_TH.pdf" class="nav-resume">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Resume PDF
+                </a>
                 <button class="theme-btn" id="themeToggle" aria-label="สลับโหมดสี" title="สลับโหมดมืด/สว่าง">
                     <span id="themeIcon">☀️</span>
                 </button>
@@ -846,136 +894,274 @@
         </div>
     </nav>
 
-    <!-- Hero Header -->
-    <header class="hero">
-        <div class="hero-card">
-            <div class="status-badge">
-                <span class="status-pulse"></span>
-                <span>OPEN TO INTERNSHIP • SOFTWARE DEV &amp; AI ENGINEERING</span>
-            </div>
+    <div class="container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="hero-grid">
+                <div>
+                    <div class="status-pill">
+                        <span class="pulse-dot"></span>
+                        <span>OPEN TO INTERNSHIP · 1 เม.ย. – 11 มิ.ย. 2570</span>
+                    </div>
 
-            <div class="avatar-wrapper">
-                <img src="profile.jpg" alt="ฉัตรมงคล คาน" class="profile-img"
-                     onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%23111827%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2310b981%22 font-family=%22sans-serif%22 font-size=%2264%22 font-weight=%22bold%22>CK</text></svg>';">
-            </div>
+                    <h1>ฉัตรมงคล คาน</h1>
+                    <div class="hero-en">Chatmongkol Khan · Software Developer &amp; AI</div>
 
-            <h1>ฉัตรมงคล คาน (Chatmongkol Khan)</h1>
-            <p class="hero-subtitle">Information Technology | Software Development &amp; AI Engineering</p>
-            <p class="hero-bio">
-                นักศึกษาสาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏอุดรธานี ที่มีความหลงใหลในการพัฒนาซอฟต์แวร์
-                การออกแบบฐานข้อมูล ปัญญาประดิษฐ์ (AI) และระบบอัตโนมัติ (Automation) เพื่อสร้างโซลูชันที่ใช้งานได้จริง
-            </p>
+                    <p class="hero-desc">
+                        นักศึกษาชั้นปีที่ 3 สาขาวิชาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏอุดรธานี
+                        พัฒนาซอฟต์แวร์แบบครบวงจรตั้งแต่ระบบ Desktop Automation, Full-Stack Web Application,
+                        การออกแบบฐานข้อมูลเชิงสัมพันธ์ ไปจนถึง Machine Learning
+                    </p>
 
-            <div class="hero-actions">
-                <a href="Resume_Chatmongkol_Khan_TH.pdf" download="Resume_Chatmongkol_Khan_TH.pdf" class="btn btn-primary">📄 ดาวน์โหลด Resume (TH)</a>
-                <a href="Resume_Chatmongkol_Khan_EN.pdf" download="Resume_Chatmongkol_Khan_EN.pdf" class="btn btn-secondary">📄 Resume (EN)</a>
-                <a href="boss-tracker.html" class="btn btn-secondary">🔥 Boss Tracker</a>
-                <a href="#contact" class="btn btn-secondary">✉️ ติดต่อฉัน (Contact)</a>
-                <a href="https://github.com/pingmypoo" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                    GitHub
-                </a>
-            </div>
-
-            <div class="stats-bar">
-                <div class="stat-item">
-                    <span class="stat-value">UDRU</span>
-                    <span class="stat-label">มหาวิทยาลัยราชภัฏอุดรธานี</span>
+                    <div class="hero-actions">
+                        <a href="Resume_Chatmongkol_Khan_TH.pdf" download="Resume_Chatmongkol_Khan_TH.pdf" class="btn btn-primary">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Resume (TH)
+                        </a>
+                        <a href="Resume_Chatmongkol_Khan_EN.pdf" download="Resume_Chatmongkol_Khan_EN.pdf" class="btn btn-outline">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Resume (EN)
+                        </a>
+                        <a href="https://github.com/pingmypoo" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            GitHub
+                        </a>
+                        <a href="boss-tracker.html" class="btn btn-ghost">🔥 Boss Tracker</a>
+                    </div>
                 </div>
-                <div class="stat-item">
-                    <span class="stat-value">Full-Stack &amp; AI</span>
-                    <span class="stat-label">สายงานที่มุ่งเน้น</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-value">2567 – 2571</span>
-                    <span class="stat-label">กำลังศึกษา (คาดว่าจะจบปี 2028)</span>
-                </div>
-            </div>
-        </div>
-    </header>
 
-    <!-- Main Content Bento Grid -->
-    <main class="container">
-
-        <!-- 1. Introduction -->
-        <section id="intro" class="card col-7">
-            <div class="section-header">
-                <span class="section-num">01</span>
-                <h2>แนะนำตัว (Introduction)</h2>
+                <!-- Right Profile Card -->
+                <aside class="profile-card">
+                    <div class="profile-photo-frame">
+                        <img src="profile.jpg" alt="ฉัตรมงคล คาน"
+                             onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%23111827%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2310b981%22 font-family=%22sans-serif%22 font-size=%2264%22 font-weight=%22bold%22>CK</text></svg>';">
+                    </div>
+                    <div class="profile-meta">
+                        <div class="meta-row">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                            <span>มรภ.อุดรธานี · วท.บ. เทคโนโลยีสารสนเทศ (ปี 3)</span>
+                        </div>
+                        <div class="meta-row">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>อุดรธานี / กรุงเทพฯ (พระราม 2)</span>
+                        </div>
+                        <div class="meta-row">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            <a href="mailto:Chatmongkhon.kan@gmail.com">Chatmongkhon.kan@gmail.com</a>
+                        </div>
+                    </div>
+                </aside>
             </div>
-            <p class="intro-text">
-                สวัสดีครับ ผม <strong>นายฉัตรมงคล คาน (ปิงปิง)</strong><br>
-                นักศึกษาสาขาเทคโนโลยีสารสนเทศ / คอมพิวเตอร์ธุรกิจ (รหัสนักศึกษา 67040233104)<br>
-                <strong>มหาวิทยาลัยราชภัฏอุดรธานี (Udon Thani Rajabhat University)</strong><br>
-                มีประสบการณ์ลงมือพัฒนาจริงทั้งระบบ <strong>Desktop Automation, Full-Stack Web Application, การออกแบบฐานข้อมูลเชิงสัมพันธ์</strong> และ <strong>Machine Learning</strong> พร้อมเรียนรู้เทคโนโลยีใหม่และทำงานร่วมกับทีมวิศวกรซอฟต์แวร์
-            </p>
-            <div class="highlight-tags">
-                <span class="chip">⚡ Desktop Automation</span>
-                <span class="chip">💻 Full-Stack Web Dev</span>
-                <span class="chip">🗄️ Database Design</span>
-                <span class="chip">🤖 Machine Learning</span>
+        </header>
+
+        <!-- About & Education -->
+        <section id="about" class="block">
+            <div class="block-head">
+                <h2 class="block-title">เกี่ยวกับฉันและการศึกษา</h2>
+                <span class="block-sub">ABOUT &amp; EDUCATION</span>
+            </div>
+
+            <div class="about-grid">
+                <div class="surface-card">
+                    <div class="card-eyebrow">About Me</div>
+                    <p class="about-p">
+                        สวัสดีครับ ผม <strong>นายฉัตรมงคล คาน (ปิงปิง)</strong> นักศึกษาสาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏอุดรธานี
+                        มีประสบการณ์ลงมือพัฒนาโปรเจกต์ครบกระบวนการตั้งแต่การวิเคราะห์และออกแบบระบบ (ER Diagram, DFD)
+                        การสร้าง <strong>Desktop Automation</strong>, <strong>Full-Stack Web Application</strong> และ <strong>Machine Learning</strong>
+                        พร้อมเรียนรู้เทคโนโลยีใหม่และทำงานร่วมกับทีมพัฒนาซอฟต์แวร์จริง
+                    </p>
+                    <div class="chip-row">
+                        <span class="chip">⚡ Desktop Automation</span>
+                        <span class="chip">💻 Full-Stack Web</span>
+                        <span class="chip">🗄️ Database Design</span>
+                        <span class="chip">🤖 Machine Learning</span>
+                    </div>
+                </div>
+
+                <div class="surface-card">
+                    <div class="card-eyebrow">Education</div>
+                    <div class="edu-school">มหาวิทยาลัยราชภัฏอุดรธานี</div>
+                    <div class="edu-degree">วิทยาศาสตรบัณฑิต (วท.บ.) · คณะวิทยาศาสตร์<br>สาขาวิชาเทคโนโลยีสารสนเทศ</div>
+                    <span class="edu-badge">2567 – คาดว่าจะจบ 2571 (ชั้นปีที่ 3)</span>
+                    <div class="edu-label">รายวิชาหลักที่เกี่ยวข้อง</div>
+                    <div class="course-tags">
+                        <span class="course-tag">System Analysis &amp; Design</span>
+                        <span class="course-tag">Database Management Systems</span>
+                        <span class="course-tag">Web Programming</span>
+                        <span class="course-tag">Machine Learning &amp; Data Mining</span>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- 2. Education -->
-        <section id="education" class="card col-5">
-            <div class="section-header">
-                <span class="section-num">02</span>
-                <h2>การศึกษา (Education)</h2>
+        <!-- Featured Projects (6 Balanced Items in 2x3 Grid) -->
+        <section id="projects" class="block">
+            <div class="block-head">
+                <h2 class="block-title">ผลงานและโปรเจกต์เด่น</h2>
+                <span class="block-sub">FEATURED PROJECTS</span>
             </div>
-            <div class="timeline-item">
-                <span class="timeline-year">2567 – คาดว่าจะสำเร็จการศึกษา 2571 (2028)</span>
-                <div class="timeline-title">มหาวิทยาลัยราชภัฏอุดรธานี</div>
-                <div class="timeline-sub">
-                    คณะวิทยาศาสตร์ • สาขาเทคโนโลยีสารสนเทศ<br>
-                    (B.Sc. in Information Technology / Business Computer)
-                </div>
-                <div style="font-size: 0.82rem; font-weight: 600; color: var(--text-primary); margin-top: 10px;">
-                    รายวิชาหลักที่เกี่ยวข้อง (Relevant Coursework):
-                </div>
-                <div class="coursework-list">
-                    <span class="course-tag">System Analysis &amp; Design</span>
-                    <span class="course-tag">Database Management Systems</span>
-                    <span class="course-tag">Web Programming</span>
-                    <span class="course-tag">Machine Learning &amp; Data Mining</span>
-                </div>
+
+            <div class="projects-grid">
+                <!-- 1 -->
+                <article class="project-card">
+                    <div>
+                        <div class="project-top">
+                            <span class="project-cat">Desktop Automation &amp; GUI</span>
+                            <span class="project-year">2569</span>
+                        </div>
+                        <h3>Automated Screen Detection &amp; Alert System</h3>
+                        <p>พัฒนาโปรแกรมอัตโนมัติบน Windows พร้อมหน้าต่าง Always-on-Top GUI บันทึกค่าลงไฟล์ INI ผสาน FindText และ GDI+ ตรวจจับภาพ/ข้อความแบบเรียลไทม์ มีระบบ Cooldown กันสแปมและส่งแจ้งเตือนเข้า Discord ผ่าน PowerShell</p>
+                    </div>
+                    <div class="project-foot">
+                        <div class="tech-row">
+                            <span class="tech-tag">AutoHotkey v2</span>
+                            <span class="tech-tag">FindText</span>
+                            <span class="tech-tag">GDI+</span>
+                            <span class="tech-tag">PowerShell</span>
+                            <span class="tech-tag">Discord Webhook</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2 -->
+                <article class="project-card">
+                    <div>
+                        <div class="project-top">
+                            <span class="project-cat">Full-Stack Web &amp; SA</span>
+                            <span class="project-year">2569</span>
+                        </div>
+                        <h3>ระบบบริหารจัดการร้านเช่าชุด (Costume Rental System)</h3>
+                        <p>เว็บแอปพลิเคชันแบบ Full-Stack ทั้งฝั่งลูกค้า (ดูชุด จองเช่า ชำระเงิน ออกใบเสร็จ) และหลังบ้านผู้ดูแล (สต็อก การเช่า-คืน สมาชิก รายงาน) พร้อมเอกสารวิเคราะห์ระบบครบชุด Context Diagram, DFD Level 0–1 และ ER Diagram</p>
+                    </div>
+                    <div class="project-foot">
+                        <div class="tech-row">
+                            <span class="tech-tag">PHP</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">XAMPP</span>
+                            <span class="tech-tag">ER / DFD</span>
+                        </div>
+                        <a href="https://github.com/pingmypoo/pingmypoo.github.io/tree/main/Costume_rental" target="_blank" rel="noopener noreferrer" class="project-action">ดูซอร์สโค้ดบน GitHub →</a>
+                    </div>
+                </article>
+
+                <!-- 3 -->
+                <article class="project-card">
+                    <div>
+                        <div class="project-top">
+                            <span class="project-cat">Full-Stack PHP MVC</span>
+                            <span class="project-year">2568 – 2569</span>
+                        </div>
+                        <h3>ระบบจองห้องประชุมและห้องเรียน (Room Booking System)</h3>
+                        <p>ระบบจองห้องโครงสร้าง MVC รองรับ Login/Logout แบ่งสิทธิ์ Admin/User, CRUD ห้องและรูปภาพพร้อม Validation, ตารางเช็กห้องว่าง, ระบบอนุมัติ/ปฏิเสธการจอง และ Backend Dashboard สรุปสถิติการใช้งาน</p>
+                    </div>
+                    <div class="project-foot">
+                        <div class="tech-row">
+                            <span class="tech-tag">PHP (MVC)</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4 -->
+                <article class="project-card">
+                    <div>
+                        <div class="project-top">
+                            <span class="project-cat">Machine Learning &amp; Data Viz</span>
+                            <span class="project-year">2569</span>
+                        </div>
+                        <h3>ML Classifier Benchmark &amp; Interactive Dashboard</h3>
+                        <p>พัฒนาและเปรียบเทียบโมเดลจำแนกข้อมูล (Naive Bayes, Decision Tree, K-NN) ด้วย 5-Fold Cross-Validation บนชุดข้อมูล Employees, Car Evaluation และ Heart Failure พร้อมสคริปต์ส่งออก Confusion Matrix เป็นเว็บ Dashboard</p>
+                    </div>
+                    <div class="project-foot">
+                        <div class="tech-row">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">scikit-learn</span>
+                            <span class="tech-tag">pandas</span>
+                            <span class="tech-tag">NumPy</span>
+                            <span class="tech-tag">HTML</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5 -->
+                <article class="project-card">
+                    <div>
+                        <div class="project-top">
+                            <span class="project-cat">Real-Time Web Utility</span>
+                            <span class="project-year">2569</span>
+                        </div>
+                        <h3>Boss Tracker Web App</h3>
+                        <p>เว็บแอปพลิเคชันสำหรับติดตามสถานะและคำนวณเวลาเกิดของบอสแบบเรียลไทม์ ออกแบบอินเทอร์เฟซให้ใช้งานง่าย รวดเร็ว และ Deploy ให้ใช้งานได้ทันทีผ่าน GitHub Pages</p>
+                    </div>
+                    <div class="project-foot">
+                        <div class="tech-row">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">GitHub Pages</span>
+                        </div>
+                        <a href="boss-tracker.html" class="project-action">เปิดใช้งาน Boss Tracker →</a>
+                    </div>
+                </article>
+
+                <!-- 6 -->
+                <article class="project-card">
+                    <div>
+                        <div class="project-top">
+                            <span class="project-cat">Database Architecture</span>
+                            <span class="project-year">2568 – 2569</span>
+                        </div>
+                        <h3>ออกแบบฐานข้อมูลเชิงสัมพันธ์ (RP Apartment &amp; Rental)</h3>
+                        <p>ออกแบบ ER Diagram และ Relational Schema สำหรับระบบจัดการหอพัก (RP Apartment) และระบบเช่าอุปกรณ์ รองรับการจอง การออกบิล และการติดตามสถานะทรัพย์สินอย่างเป็นระบบ</p>
+                    </div>
+                    <div class="project-foot">
+                        <div class="tech-row">
+                            <span class="tech-tag">SQL</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">ER Diagram</span>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
 
-        <!-- 3. Skills -->
-        <section id="skills" class="card">
-            <div class="section-header">
-                <span class="section-num">03</span>
-                <h2>ทักษะความสามารถ (Technical &amp; Soft Skills)</h2>
+        <!-- Technical & Soft Skills -->
+        <section id="skills" class="block">
+            <div class="block-head">
+                <h2 class="block-title">ทักษะความสามารถ</h2>
+                <span class="block-sub">SKILLS &amp; TOOLS</span>
             </div>
+
             <div class="skills-grid">
-                <div class="skill-group">
-                    <div class="skill-group-title">💻 Programming &amp; Scripting</div>
+                <div class="skill-card">
+                    <div class="skill-title">💻 Programming &amp; Scripting</div>
                     <div class="skill-pills">
                         <span class="skill-pill">Python</span>
                         <span class="skill-pill">PHP</span>
                         <span class="skill-pill">JavaScript</span>
                         <span class="skill-pill">SQL</span>
-                        <span class="skill-pill">AutoHotkey (AHK v2)</span>
+                        <span class="skill-pill">HTML5</span>
+                        <span class="skill-pill">AutoHotkey v2</span>
                         <span class="skill-pill">PowerShell</span>
-                        <span class="skill-pill">Java</span>
-                        <span class="skill-pill">C</span>
-                        <span class="skill-pill">HTML5 / CSS3</span>
                     </div>
                 </div>
 
-                <div class="skill-group">
-                    <div class="skill-group-title">📦 Frameworks &amp; Libraries</div>
+                <div class="skill-card">
+                    <div class="skill-title">🤖 AI, Data &amp; Libraries</div>
                     <div class="skill-pills">
                         <span class="skill-pill">scikit-learn</span>
                         <span class="skill-pill">pandas</span>
                         <span class="skill-pill">NumPy</span>
-                        <span class="skill-pill">FindText Library</span>
+                        <span class="skill-pill">Flutter (พื้นฐาน)</span>
+                        <span class="skill-pill">FindText</span>
+                        <span class="skill-pill">Google Apps Script</span>
                     </div>
                 </div>
 
-                <div class="skill-group">
-                    <div class="skill-group-title">🛠️ Database &amp; Tools</div>
+                <div class="skill-card">
+                    <div class="skill-title">🛠️ Database &amp; Tools</div>
                     <div class="skill-pills">
                         <span class="skill-pill">MySQL</span>
                         <span class="skill-pill">phpMyAdmin</span>
@@ -983,211 +1169,97 @@
                         <span class="skill-pill">Git &amp; GitHub</span>
                         <span class="skill-pill">VS Code</span>
                         <span class="skill-pill">Figma</span>
-                        <span class="skill-pill">Photopea</span>
                     </div>
                 </div>
 
-                <div class="skill-group">
-                    <div class="skill-group-title">📐 System Analysis &amp; UI/UX</div>
+                <div class="skill-card">
+                    <div class="skill-title">📐 System Analysis &amp; Languages</div>
                     <div class="skill-pills">
-                        <span class="skill-pill">ER Diagrams</span>
+                        <span class="skill-pill">ER Diagram</span>
                         <span class="skill-pill">DFD (Gane &amp; Sarson)</span>
-                        <span class="skill-pill">Material Design Evaluation</span>
-                        <span class="skill-pill">Wireframing &amp; Prototyping</span>
-                    </div>
-                </div>
-
-                <div class="skill-group">
-                    <div class="skill-group-title">🌐 Languages</div>
-                    <div class="skill-pills">
-                        <span class="skill-pill">Thai (Native)</span>
-                        <span class="skill-pill">English (Intermediate – B2)</span>
-                        <span class="skill-pill">Chinese (Basic Conversational)</span>
-                    </div>
-                </div>
-
-                <div class="skill-group">
-                    <div class="skill-group-title">🤝 Soft Skills</div>
-                    <div class="skill-pills">
-                        <span class="skill-pill">การแก้ปัญหาเชิงวิเคราะห์ (Problem Solving)</span>
-                        <span class="skill-pill">การสื่อสาร (Communication)</span>
-                        <span class="skill-pill">การทำงานเป็นทีม (Teamwork)</span>
-                        <span class="skill-pill">วินัยและความรับผิดชอบ (Leadership)</span>
+                        <span class="skill-pill">ไทย (Native)</span>
+                        <span class="skill-pill">อังกฤษ (B2)</span>
+                        <span class="skill-pill">จีน (พื้นฐาน)</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4. Projects (Full Width Grid for 5 Projects) -->
-        <section id="projects" class="card">
-            <div class="section-header">
-                <span class="section-num">04</span>
-                <h2>ผลงานที่ผ่านมา (Projects)</h2>
+        <!-- Activities & Leadership -->
+        <section id="activities" class="block">
+            <div class="block-head">
+                <h2 class="block-title">กิจกรรมและภาวะผู้นำ</h2>
+                <span class="block-sub">ACTIVITIES &amp; LEADERSHIP</span>
             </div>
-            <div class="projects-grid">
-                <!-- Project 1: AutoHotkey v2 GUI & Discord Alert -->
-                <div class="project-item">
-                    <div>
-                        <span class="project-badge">Desktop Automation &amp; GUI</span>
-                        <h3>🖥️ Automated Screen Detection &amp; Alert System</h3>
-                        <p>พัฒนาโปรแกรมอัตโนมัติบน Windows พร้อมหน้าต่าง <strong>Always-on-Top GUI</strong> สำหรับตั้งค่าและบันทึก Discord Webhook อัปเกรดระบบตรวจจับภาพและข้อความด้วย <strong>FindText Library</strong> แคปหน้าจออัตโนมัติ มีระบบ Cooldown กันสแปม และส่งแจ้งเตือนผ่าน PowerShell</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">AutoHotkey v2</span>
-                            <span class="tech-tag">FindText</span>
-                            <span class="tech-tag">PowerShell</span>
-                            <span class="tech-tag">Discord Webhook</span>
-                        </div>
-                    </div>
-                    <span class="project-link">⚡ GUI &amp; Workflow Automation</span>
+
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <span class="activity-icon">🏆</span>
+                    <h3>UDRU Hackathon 2025</h3>
+                    <p>ร่วมทีมระดมสมองและพัฒนาต้นแบบนวัตกรรมซอฟต์แวร์ภายในระยะเวลาที่กำหนด</p>
                 </div>
 
-                <!-- Project 2: Boss Tracker -->
-                <div class="project-item">
-                    <div>
-                        <span class="project-badge">Web Utility</span>
-                        <h3>🔥 Boss Tracker</h3>
-                        <p>เว็บแอปพลิเคชันสำหรับติดตามสถานะและคำนวณเวลาเกิดของบอสแบบเรียลไทม์ ออกแบบอินเทอร์เฟซให้ใช้งานง่ายและรวดเร็ว</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">HTML5</span>
-                            <span class="tech-tag">CSS3</span>
-                            <span class="tech-tag">JavaScript</span>
-                        </div>
-                    </div>
-                    <a href="boss-tracker.html" class="project-link">เปิดใช้งาน Boss Tracker →</a>
+                <div class="activity-card">
+                    <span class="activity-icon">🧠</span>
+                    <h3>Artificial Intelligence Workshop</h3>
+                    <p>เข้าร่วมอบรมเชิงปฏิบัติการด้านการประยุกต์ใช้งานเทคโนโลยีปัญญาประดิษฐ์สมัยใหม่</p>
                 </div>
 
-                <!-- Project 3: Web-Based Costume Rental System -->
-                <div class="project-item">
-                    <div>
-                        <span class="project-badge">Full-Stack Web &amp; System Analysis</span>
-                        <h3>👗 ระบบบริหารจัดการร้านเช่าชุด (Costume Rental System)</h3>
-                        <p>พัฒนาเว็บแอปพลิเคชันจัดการสต็อกชุด การจองเช่า-คืน และฐานข้อมูลลูกค้า พร้อมจัดทำเอกสารวิเคราะห์ระบบครบชุด ทั้ง Context Diagram, Gane &amp; Sarson DFD (Level 0–1) และ Hierarchy Chart</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">PHP</span>
-                            <span class="tech-tag">MySQL</span>
-                            <span class="tech-tag">JavaScript</span>
-                            <span class="tech-tag">XAMPP</span>
-                            <span class="tech-tag">DFD / SA</span>
-                        </div>
-                    </div>
-                    <span class="project-link">🗂️ Full-Stack &amp; System Design</span>
-                </div>
-
-                <!-- Project 4: ML Classifier Benchmark & HTML Dashboard -->
-                <div class="project-item">
-                    <div>
-                        <span class="project-badge">Machine Learning &amp; Data Viz</span>
-                        <h3>📊 ML Classifier Benchmark &amp; Interactive Dashboard</h3>
-                        <p>พัฒนาโมเดลจำแนกข้อมูล (Naive Bayes, Decision Tree, K-NN) ด้วยเทคนิค 5-Fold Cross-Validation บนชุดข้อมูล Employees, Car Evaluation และ Heart Failure พร้อมสร้างสคริปต์ส่งออกผลลัพธ์ Confusion Matrix (TP, FP, FN, TN) เป็นหน้าเว็บ Dashboard</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">scikit-learn</span>
-                            <span class="tech-tag">pandas</span>
-                            <span class="tech-tag">NumPy</span>
-                            <span class="tech-tag">HTML/CSS</span>
-                        </div>
-                    </div>
-                    <span class="project-link">🤖 Model Evaluation &amp; Reporting</span>
-                </div>
-
-                <!-- Project 5: Relational Database Architecture -->
-                <div class="project-item">
-                    <div>
-                        <span class="project-badge">Database Engineering</span>
-                        <h3>🗄️ ออกแบบโครงสร้างฐานข้อมูลเชิงสัมพันธ์ (RP Apartment &amp; Equipment Rental)</h3>
-                        <p>ออกแบบ ER Diagram และ Relational Schema แบบ Normalized สำหรับระบบจัดการหอพัก (RP Apartment) และระบบเช่าอุปกรณ์แคมป์ปิ้ง เพื่อรองรับการจอง การออกบิล และการติดตามสถานะทรัพย์สินอย่างแม่นยำ</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">SQL</span>
-                            <span class="tech-tag">MySQL</span>
-                            <span class="tech-tag">ER Diagram</span>
-                            <span class="tech-tag">Normalization</span>
-                        </div>
-                    </div>
-                    <span class="project-link">📐 Relational Schema Design</span>
+                <div class="activity-card">
+                    <span class="activity-icon">🎖️</span>
+                    <h3>นักศึกษาวิชาทหาร ชั้นปีที่ 3 (ยศสิบเอก)</h3>
+                    <p>สำเร็จหลักสูตรการฝึก 3 ปี เสริมสร้างความมีระเบียบวินัย ภาวะผู้นำ และการทำงานเป็นทีม</p>
                 </div>
             </div>
         </section>
 
-        <!-- 5. Activities & Leadership -->
-        <section id="activities" class="card">
-            <div class="section-header">
-                <span class="section-num">05</span>
-                <h2>กิจกรรมและภาวะผู้นำ (Activities &amp; Leadership)</h2>
-            </div>
-            <ul class="activity-list">
-                <li class="activity-item">
-                    <div class="activity-icon">🎖️</div>
-                    <div>
-                        <strong>นักศึกษาวิชาทหาร ชั้นปีที่ 3 — ยศสิบเอก (Sergeant)</strong>
-                        <div style="font-size: 0.88rem; color: var(--text-secondary);">สำเร็จหลักสูตรการฝึกนักศึกษาวิชาทหาร 3 ปี เสริมสร้างความมีระเบียบวินัย ภาวะผู้นำ และการทำงานเป็นทีมภายใต้สภาวะกดดัน</div>
-                    </div>
-                </li>
-                <li class="activity-item">
-                    <div class="activity-icon">🏆</div>
-                    <div>
-                        <strong>เข้าร่วมการแข่งขัน UDRU Hackathon 2025</strong>
-                        <div style="font-size: 0.88rem; color: var(--text-secondary);">ร่วมทีมระดมสมองและพัฒนาต้นแบบนวัตกรรมซอฟต์แวร์ภายในเวลาที่กำหนด</div>
-                    </div>
-                </li>
-                <li class="activity-item">
-                    <div class="activity-icon">🧠</div>
-                    <div>
-                        <strong>ผู้เข้าร่วมอบรม AI (Artificial Intelligence Workshop)</strong>
-                        <div style="font-size: 0.88rem; color: var(--text-secondary);">เรียนรู้และฝึกฝนการประยุกต์ใช้งานเทคโนโลยีปัญญาประดิษฐ์สมัยใหม่</div>
-                    </div>
-                </li>
-            </ul>
-        </section>
+        <!-- Contact & Resume CTA -->
+        <section id="contact" class="block">
+            <div class="cta-box">
+                <div class="cta-head">
+                    <h2>ติดต่อและดาวน์โหลด Resume</h2>
+                    <p>พร้อมฝึกงานช่วง <strong>1 เมษายน – 11 มิถุนายน 2570</strong> · สะดวกพื้นที่ จ.อุดรธานี และ กรุงเทพฯ (พระราม 2)</p>
+                </div>
 
-        <!-- 6. Career Goal -->
-        <section id="goal" class="card">
-            <div class="section-header">
-                <span class="section-num">06</span>
-                <h2>เป้าหมายในอนาคต (Career Goal)</h2>
-            </div>
-            <div class="goal-box">
-                🚀 ต้องการพัฒนาทักษะด้าน <strong>Software Engineering</strong> และ <strong>Data Science</strong>
-                อย่างต่อเนื่อง เพื่อก้าวสู่การเป็นนักพัฒนา <strong>Software Engineer</strong> หรือ <strong>Data Scientist</strong> มืออาชีพในอนาคต
-            </div>
-        </section>
+                <div class="contact-grid">
+                    <a href="mailto:Chatmongkhon.kan@gmail.com" class="contact-tile">
+                        <div class="tile-icon">✉️</div>
+                        <div>
+                            <div class="tile-label">Email</div>
+                            <div class="tile-value">Chatmongkhon.kan@gmail.com</div>
+                        </div>
+                    </a>
 
-        <!-- 7. Contact -->
-        <section id="contact" class="card contact">
-            <div class="section-header">
-                <span class="section-num">07</span>
-                <h2>ติดต่อ (Contact)</h2>
-            </div>
-            <div class="contact-grid">
-                <a href="mailto:ping.my3@gmail.com" class="contact-card">
-                    <div class="contact-icon">✉️</div>
-                    <div>
-                        <div class="contact-label">Email</div>
-                        <div class="contact-value">ping.my3@gmail.com</div>
-                    </div>
-                </a>
+                    <a href="https://github.com/pingmypoo" target="_blank" rel="noopener noreferrer" class="contact-tile">
+                        <div class="tile-icon">💻</div>
+                        <div>
+                            <div class="tile-label">GitHub</div>
+                            <div class="tile-value">github.com/pingmypoo</div>
+                        </div>
+                    </a>
 
-                <a href="https://github.com/pingmypoo" target="_blank" rel="noopener noreferrer" class="contact-card">
-                    <div class="contact-icon">💻</div>
-                    <div>
-                        <div class="contact-label">GitHub</div>
-                        <div class="contact-value">github.com/pingmypoo</div>
-                    </div>
-                </a>
+                    <a href="Resume_Chatmongkol_Khan_TH.pdf" download="Resume_Chatmongkol_Khan_TH.pdf" class="contact-tile">
+                        <div class="tile-icon">📄</div>
+                        <div>
+                            <div class="tile-label">Resume (ภาษาไทย)</div>
+                            <div class="tile-value">ดาวน์โหลด PDF (1 หน้า A4)</div>
+                        </div>
+                    </a>
 
-                <div class="contact-card">
-                    <div class="contact-icon">📍</div>
-                    <div>
-                        <div class="contact-label">พื้นที่ที่สะดวก (Location)</div>
-                        <div class="contact-value">อุดรธานี / กรุงเทพฯ (พระราม 2)</div>
-                    </div>
+                    <a href="Resume_Chatmongkol_Khan_EN.pdf" download="Resume_Chatmongkol_Khan_EN.pdf" class="contact-tile">
+                        <div class="tile-icon">📄</div>
+                        <div>
+                            <div class="tile-label">Resume (English)</div>
+                            <div class="tile-value">Download PDF (1-Page A4)</div>
+                        </div>
+                    </a>
                 </div>
             </div>
         </section>
-
-    </main>
+    </div>
 
     <footer>
-        © 2026 ฉัตรมงคล คาน (Chatmongkol Khan) | Portfolio Website
+        © 2026 ฉัตรมงคล คาน (Chatmongkol Khan) · Information Technology, UDRU
     </footer>
 
     <script>
