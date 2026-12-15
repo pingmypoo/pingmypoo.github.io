@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <title>Portfolio | ฉัตรมงคล คาน (Chatmongkhon Kan)</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio ของ ฉัตรมงคล คาน (Chatmongkhon Kan) - Information Technology, Full-Stack Web Development, Automation & AI Engineering">
+    <meta name="description" content="Portfolio ของ ฉัตรมงคล คาน (Chatmongkhon Kan) - นักศึกษา IT มหาวิทยาลัยราชภัฏอุดรธานี">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -263,7 +263,7 @@
         }
 
         .hero-en {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'JetBrains Mono', 'IBM Plex Sans Thai', monospace;
             font-size: 0.96rem;
             font-weight: 500;
             color: var(--accent-text);
@@ -536,7 +536,7 @@
             color: var(--text-secondary);
         }
 
-        /* Projects (Symmetric 2-Column Grid, 6 Items) */
+        /* Projects (1 Full-Width Spotlight + 2x2 Grid = 5 Balanced Items) */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -557,6 +557,12 @@
         .project-card:hover {
             border-color: var(--accent-border);
             transform: translateY(-3px);
+        }
+
+        .project-card.featured {
+            grid-column: span 2;
+            border-color: var(--accent-border);
+            background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-subtle) 100%);
         }
 
         .project-top {
@@ -591,6 +597,10 @@
             line-height: 1.35;
         }
 
+        .project-card.featured h3 {
+            font-size: 1.18rem;
+        }
+
         .project-card p {
             font-size: 0.88rem;
             color: var(--text-secondary);
@@ -620,6 +630,10 @@
             color: var(--text-secondary);
         }
 
+        .project-card.featured .tech-tag {
+            background: var(--bg-elevated);
+        }
+
         .project-action {
             display: inline-flex;
             align-items: center;
@@ -635,12 +649,11 @@
             text-decoration: underline;
         }
 
-        /* Skills (Symmetric 2x2 Grid + Bottom Strip) */
+        /* Skills (Symmetric 2x2 Grid) */
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 16px;
-            margin-bottom: 16px;
         }
 
         .skill-card {
@@ -823,6 +836,9 @@
             .contact-grid {
                 grid-template-columns: 1fr;
             }
+            .project-card.featured {
+                grid-column: span 1;
+            }
         }
 
         @media (max-width: 520px) {
@@ -855,6 +871,9 @@
                 width: 100%;
                 padding: 9px 10px;
                 font-size: 0.82rem;
+            }
+            .hero-actions .btn-span-2 {
+                grid-column: span 2;
             }
             .cta-box {
                 padding: 20px 16px;
@@ -905,12 +924,12 @@
                     </div>
 
                     <h1>ฉัตรมงคล คาน</h1>
-                    <div class="hero-en">Chatmongkhon Kan · Software Developer &amp; AI</div>
+                    <div class="hero-en">Chatmongkhon Kan · นักศึกษา IT</div>
 
                     <p class="hero-desc">
                         นักศึกษาชั้นปีที่ 3 สาขาวิชาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏอุดรธานี
-                        พัฒนาซอฟต์แวร์แบบครบวงจรตั้งแต่ระบบ Desktop Automation, Full-Stack Web Application,
-                        การออกแบบฐานข้อมูลเชิงสัมพันธ์ ไปจนถึง Machine Learning
+                        มีประสบการณ์ลงมือพัฒนาโปรเจกต์ไอทีหลากหลายด้าน ทั้งระบบ Desktop Automation,
+                        แอปพลิเคชันเดสก์ท็อป, Full-Stack Web Application, ฐานข้อมูลเชิงสัมพันธ์ และ Machine Learning
                     </p>
 
                     <div class="hero-actions">
@@ -922,11 +941,10 @@
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                             Resume (EN)
                         </a>
-                        <a href="https://github.com/pingmypoo" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                        <a href="https://github.com/pingmypoo" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-span-2">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
                             GitHub
                         </a>
-                        <a href="boss-tracker.html" class="btn btn-ghost">🔥 Boss Tracker</a>
                     </div>
                 </div>
 
@@ -942,8 +960,8 @@
                             <span>มรภ.อุดรธานี · วท.บ. เทคโนโลยีสารสนเทศ (ปี 3)</span>
                         </div>
                         <div class="meta-row">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                            <span>อุดรธานี / กรุงเทพฯ (พระราม 2)</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <span>ช่วงฝึกงาน: 1 เม.ย. – 11 มิ.ย. 2570</span>
                         </div>
                         <div class="meta-row">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -965,15 +983,15 @@
                 <div class="surface-card">
                     <div class="card-eyebrow">About Me</div>
                     <p class="about-p">
-                        สวัสดีครับ ผม <strong>นายฉัตรมงคล คาน (ปิงปิง)</strong> นักศึกษาสาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏอุดรธานี
+                        สวัสดีครับ ผม <strong>นายฉัตรมงคล คาน (ปิงปิง)</strong> นักศึกษา IT ชั้นปีที่ 3 มหาวิทยาลัยราชภัฏอุดรธานี
                         มีประสบการณ์ลงมือพัฒนาโปรเจกต์ครบกระบวนการตั้งแต่การวิเคราะห์และออกแบบระบบ (ER Diagram, DFD)
-                        การสร้าง <strong>Desktop Automation</strong>, <strong>Full-Stack Web Application</strong> และ <strong>Machine Learning</strong>
-                        พร้อมเรียนรู้เทคโนโลยีใหม่และทำงานร่วมกับทีมพัฒนาซอฟต์แวร์จริง
+                        การสร้าง <strong>Desktop Automation</strong>, <strong>แอปพลิเคชันเดสก์ท็อป</strong>, <strong>Full-Stack Web Application</strong> และ <strong>Machine Learning</strong>
+                        พร้อมเรียนรู้เทคโนโลยีใหม่และทำงานร่วมกับทีมได้อย่างเต็มที่
                     </p>
                     <div class="chip-row">
                         <span class="chip">⚡ Desktop Automation</span>
+                        <span class="chip">🖥️ Desktop Apps &amp; SQL</span>
                         <span class="chip">💻 Full-Stack Web</span>
-                        <span class="chip">🗄️ Database Design</span>
                         <span class="chip">🤖 Machine Learning</span>
                     </div>
                 </div>
@@ -994,7 +1012,7 @@
             </div>
         </section>
 
-        <!-- Featured Projects (6 Balanced Items in 2x3 Grid) -->
+        <!-- Featured Projects (1 Full-Width Spotlight + 2x2 Grid = 5 Projects Synced with Resume) -->
         <section id="projects" class="block">
             <div class="block-head">
                 <h2 class="block-title">ผลงานและโปรเจกต์เด่น</h2>
@@ -1002,15 +1020,15 @@
             </div>
 
             <div class="projects-grid">
-                <!-- 1 -->
-                <article class="project-card">
+                <!-- 1 (Full-width Spotlight) -->
+                <article class="project-card featured">
                     <div>
                         <div class="project-top">
-                            <span class="project-cat">Desktop Automation &amp; GUI</span>
+                            <span class="project-cat">★ Desktop Automation &amp; GUI</span>
                             <span class="project-year">2569</span>
                         </div>
                         <h3>Automated Screen Detection &amp; Alert System</h3>
-                        <p>พัฒนาโปรแกรมอัตโนมัติบน Windows พร้อมหน้าต่าง Always-on-Top GUI บันทึกค่าลงไฟล์ INI ผสาน FindText และ GDI+ ตรวจจับภาพ/ข้อความแบบเรียลไทม์ มีระบบ Cooldown กันสแปมและส่งแจ้งเตือนเข้า Discord ผ่าน PowerShell</p>
+                        <p>พัฒนาโปรแกรมอัตโนมัติบน Windows พร้อมหน้าต่าง Always-on-Top GUI และบันทึกค่าลงไฟล์ INI ผสาน FindText และ GDI+ เพื่อตรวจจับภาพ/ข้อความบนหน้าจอแบบเรียลไทม์ พร้อมระบบ Cooldown กันสแปม แคปภาพอัตโนมัติ และส่งแจ้งเตือนเข้า Discord ผ่าน PowerShell</p>
                     </div>
                     <div class="project-foot">
                         <div class="tech-row">
@@ -1023,7 +1041,28 @@
                     </div>
                 </article>
 
-                <!-- 2 -->
+                <!-- 2 (Analyzed from Projectmonday-morningC-) -->
+                <article class="project-card">
+                    <div>
+                        <div class="project-top">
+                            <span class="project-cat">Desktop App &amp; SQL Server</span>
+                            <span class="project-year">2569</span>
+                        </div>
+                        <h3>ระบบบริหารจัดการหอพัก (RP Apartment Management System)</h3>
+                        <p>โปรแกรมเดสก์ท็อป 7 โมดูล ครอบคลุม CRUD ห้องพัก ผู้เช่า สิ่งอำนวยความสะดวก สัญญาเช่า การชำระเงินรายงวด แนบรูปภาพ และค้นหาประวัติแบบ Master–Detail เชื่อมต่อ SQL Server ผ่าน DatabaseHelper ด้วย Parameterized Queries บนฐานข้อมูล 6 ตาราง</p>
+                    </div>
+                    <div class="project-foot">
+                        <div class="tech-row">
+                            <span class="tech-tag">C# (.NET WinForms)</span>
+                            <span class="tech-tag">SQL Server (T-SQL)</span>
+                            <span class="tech-tag">ADO.NET</span>
+                            <span class="tech-tag">ER Diagram</span>
+                        </div>
+                        <a href="https://github.com/pingmypoo/Projectmonday-morningC-" target="_blank" rel="noopener noreferrer" class="project-action">ดูซอร์สโค้ดบน GitHub →</a>
+                    </div>
+                </article>
+
+                <!-- 3 -->
                 <article class="project-card">
                     <div>
                         <div class="project-top">
@@ -1045,7 +1084,7 @@
                     </div>
                 </article>
 
-                <!-- 3 -->
+                <!-- 4 -->
                 <article class="project-card">
                     <div>
                         <div class="project-top">
@@ -1065,7 +1104,7 @@
                     </div>
                 </article>
 
-                <!-- 4 -->
+                <!-- 5 -->
                 <article class="project-card">
                     <div>
                         <div class="project-top">
@@ -1082,45 +1121,6 @@
                             <span class="tech-tag">pandas</span>
                             <span class="tech-tag">NumPy</span>
                             <span class="tech-tag">HTML</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 5 -->
-                <article class="project-card">
-                    <div>
-                        <div class="project-top">
-                            <span class="project-cat">Real-Time Web Utility</span>
-                            <span class="project-year">2569</span>
-                        </div>
-                        <h3>Boss Tracker Web App</h3>
-                        <p>เว็บแอปพลิเคชันสำหรับติดตามสถานะและคำนวณเวลาเกิดของบอสแบบเรียลไทม์ ออกแบบอินเทอร์เฟซให้ใช้งานง่าย รวดเร็ว และ Deploy ให้ใช้งานได้ทันทีผ่าน GitHub Pages</p>
-                    </div>
-                    <div class="project-foot">
-                        <div class="tech-row">
-                            <span class="tech-tag">HTML5</span>
-                            <span class="tech-tag">JavaScript</span>
-                            <span class="tech-tag">GitHub Pages</span>
-                        </div>
-                        <a href="boss-tracker.html" class="project-action">เปิดใช้งาน Boss Tracker →</a>
-                    </div>
-                </article>
-
-                <!-- 6 -->
-                <article class="project-card">
-                    <div>
-                        <div class="project-top">
-                            <span class="project-cat">Database Architecture</span>
-                            <span class="project-year">2568 – 2569</span>
-                        </div>
-                        <h3>ออกแบบฐานข้อมูลเชิงสัมพันธ์ (RP Apartment &amp; Rental)</h3>
-                        <p>ออกแบบ ER Diagram และ Relational Schema สำหรับระบบจัดการหอพัก (RP Apartment) และระบบเช่าอุปกรณ์ รองรับการจอง การออกบิล และการติดตามสถานะทรัพย์สินอย่างเป็นระบบ</p>
-                    </div>
-                    <div class="project-foot">
-                        <div class="tech-row">
-                            <span class="tech-tag">SQL</span>
-                            <span class="tech-tag">MySQL</span>
-                            <span class="tech-tag">ER Diagram</span>
                         </div>
                     </div>
                 </article>
@@ -1164,6 +1164,7 @@
                     <div class="skill-title">🛠️ Database &amp; Tools</div>
                     <div class="skill-pills">
                         <span class="skill-pill">MySQL</span>
+                        <span class="skill-pill">SQL Server</span>
                         <span class="skill-pill">phpMyAdmin</span>
                         <span class="skill-pill">XAMPP</span>
                         <span class="skill-pill">Git &amp; GitHub</span>
@@ -1218,7 +1219,7 @@
             <div class="cta-box">
                 <div class="cta-head">
                     <h2>ติดต่อและดาวน์โหลด Resume</h2>
-                    <p>พร้อมฝึกงานช่วง <strong>1 เมษายน – 11 มิถุนายน 2570</strong> · สะดวกพื้นที่ จ.อุดรธานี และ กรุงเทพฯ (พระราม 2)</p>
+                    <p>พร้อมฝึกงานช่วง <strong>1 เมษายน – 11 มิถุนายน 2570</strong> · ติดต่อสอบถามหรือดาวน์โหลด Resume ได้ด้านล่าง</p>
                 </div>
 
                 <div class="contact-grid">
