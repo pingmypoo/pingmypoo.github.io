@@ -689,6 +689,81 @@
             color: var(--text);
         }
 
+        /* Certificate Spotlight Card */
+        .cert-card {
+            display: grid;
+            grid-template-columns: 310px 1fr;
+            gap: 24px;
+            align-items: center;
+            background: var(--bg-elevated);
+            border: 1px solid var(--accent-border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .cert-thumb-link {
+            display: block;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-strong);
+            background: #ffffff;
+        }
+
+        .cert-thumb-link img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .cert-thumb-link:hover img {
+            transform: scale(1.03);
+        }
+
+        .cert-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--accent-text);
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .cert-body h3 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+            line-height: 1.35;
+        }
+
+        .cert-issuer {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--accent-text);
+            margin-bottom: 8px;
+        }
+
+        .cert-body p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 14px;
+        }
+
         /* Activities (Symmetric 3-Col Grid) */
         .activities-grid {
             display: grid;
@@ -832,6 +907,7 @@
             .about-grid,
             .projects-grid,
             .skills-grid,
+            .cert-card,
             .activities-grid,
             .contact-grid {
                 grid-template-columns: 1fr;
@@ -897,7 +973,7 @@
                 <li><a href="#about">เกี่ยวกับฉัน</a></li>
                 <li><a href="#projects">ผลงาน</a></li>
                 <li><a href="#skills">ทักษะ</a></li>
-                <li><a href="#activities">กิจกรรม</a></li>
+                <li><a href="#activities">เกียรติบัตรและกิจกรรม</a></li>
                 <li><a href="#contact">ติดต่อ</a></li>
             </ul>
 
@@ -1181,19 +1257,33 @@
                         <span class="skill-pill">ER Diagram</span>
                         <span class="skill-pill">DFD (Gane &amp; Sarson)</span>
                         <span class="skill-pill">ไทย (Native)</span>
-                        <span class="skill-pill">อังกฤษ (B2)</span>
+                        <span class="skill-pill">อังกฤษ (B2 Upper-Intermediate)</span>
                         <span class="skill-pill">จีน (พื้นฐาน)</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Activities & Leadership -->
+        <!-- Certificates & Activities -->
         <section id="activities" class="block">
             <div class="block-head">
-                <h2 class="block-title">กิจกรรมและภาวะผู้นำ</h2>
-                <span class="block-sub">ACTIVITIES &amp; LEADERSHIP</span>
+                <h2 class="block-title">เกียรติบัตรและกิจกรรม</h2>
+                <span class="block-sub">CERTIFICATES &amp; ACTIVITIES</span>
             </div>
+
+            <!-- Official English Certificate Spotlight -->
+            <article class="cert-card">
+                <a href="cert_udru_et_b2.jpg" target="_blank" rel="noopener noreferrer" class="cert-thumb-link" title="คลิกเพื่อดูใบรับรองขนาดเต็ม">
+                    <img src="cert_udru_et_b2.jpg" alt="Certificate of Achievement - B2 Upper-Intermediate English Level (UDRU-ET)" />
+                </a>
+                <div class="cert-body">
+                    <span class="cert-badge">📜 CERTIFICATE · 3 ต.ค. 2569 (OCT 2026)</span>
+                    <h3>B2 Upper-Intermediate English Level (UDRU-ET)</h3>
+                    <div class="cert-issuer">Udon Thani Rajabhat University (มหาวิทยาลัยราชภัฏอุดรธานี)</div>
+                    <p>ได้รับประกาศนียบัตรรับรองความสามารถทางภาษาอังกฤษระดับ <strong>B2 Upper-Intermediate</strong> จากการทดสอบวัดระดับภาษาอังกฤษของมหาวิทยาลัยราชภัฏอุดรธานี (UDRU-ET) แสดงถึงความพร้อมในการอ่านเอกสารทางเทคนิคและการสื่อสารในสภาพแวดล้อมการทำงาน</p>
+                    <a href="cert_udru_et_b2.jpg" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 8px 14px; font-size: 0.84rem;">ดูใบรับรองฉบับเต็ม ↗</a>
+                </div>
+            </article>
 
             <div class="activities-grid">
                 <div class="activity-card">
